@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+dist/
+*/dist/
+.next/
+*/.next/
+out/
+
+# Environment files
+.env
+*.env.local
+!.env.example
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
