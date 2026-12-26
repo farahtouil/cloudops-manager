@@ -13,7 +13,6 @@ export default function AlertsPage() {
   const [statusFilter, setStatusFilter] = useState('');
   const [error, setError] = useState('');
 
-  // Rule form
   const [serverId, setServerId] = useState('');
   const [metricType, setMetricType] = useState('CPU');
   const [threshold, setThreshold] = useState(85);
@@ -80,10 +79,13 @@ export default function AlertsPage() {
   };
 
   return (
-    <AppShell title="Alert Rules & Incident History">
+    <AppShell
+      title="Alert Rules & Incident History"
+      subtitle="Configure CPU/RAM threshold policies and triage active incidents"
+    >
       <div className="space-y-6">
         {error && (
-          <div className="p-3 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-sm">
+          <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm">
             {error}
           </div>
         )}
@@ -91,7 +93,7 @@ export default function AlertsPage() {
         {isDevOpsOrAdmin && (
           <form
             onSubmit={handleCreateRule}
-            className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3"
+            className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 space-y-3"
           >
             <h3 className="text-sm font-semibold text-white">
               Create Alert Threshold Rule
@@ -101,7 +103,7 @@ export default function AlertsPage() {
                 required
                 value={serverId}
                 onChange={(e) => setServerId(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                className="px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
               >
                 <option value="">Select Server</option>
                 {servers.map((s) => (
@@ -114,7 +116,7 @@ export default function AlertsPage() {
               <select
                 value={metricType}
                 onChange={(e) => setMetricType(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                className="px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
               >
                 <option value="CPU">CPU (%)</option>
                 <option value="RAM">RAM (%)</option>
@@ -127,13 +129,13 @@ export default function AlertsPage() {
                 value={threshold}
                 onChange={(e) => setThreshold(Number(e.target.value))}
                 placeholder="Threshold %"
-                className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                className="px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
               />
 
               <select
                 value={severity}
                 onChange={(e) => setSeverity(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                className="px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
               >
                 <option value="LOW">LOW</option>
                 <option value="MEDIUM">MEDIUM</option>
@@ -141,27 +143,28 @@ export default function AlertsPage() {
                 <option value="CRITICAL">CRITICAL</option>
               </select>
             </div>
-            <button className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white">
+            <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-xs font-medium text-white shadow">
               Add Alert Rule
             </button>
           </form>
         )}
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-3">
+        <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5">
+          <h3 className="text-sm font-semibold text-white mb-3.5">
             Configured Threshold Rules
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {rules.map((rule) => (
               <div
                 key={rule.id}
-                className="p-3 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-between text-sm"
+                className="p-3.5 rounded-xl bg-slate-950/70 border border-white/[0.06] flex items-center justify-between text-sm"
               >
                 <div>
                   <div className="font-medium text-white">
-                    {rule.server?.name} · {rule.metricType} &gt; {rule.threshold}%
+                    {rule.server?.name} · {rule.metricType} &gt;{' '}
+                    {rule.threshold}%
                   </div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-slate-400 mt-0.5">
                     Severity: {rule.severity}
                   </div>
                 </div>
@@ -178,7 +181,7 @@ export default function AlertsPage() {
           </div>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4">
+        <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-white">
               Incident History
@@ -186,7 +189,7 @@ export default function AlertsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-white"
+              className="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/[0.08] text-xs text-white focus:outline-none focus:border-cyan-400"
             >
               <option value="">All Statuses</option>
               <option value="OPEN">OPEN</option>
@@ -199,25 +202,25 @@ export default function AlertsPage() {
             {alerts.map((alert) => (
               <div
                 key={alert.id}
-                className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-4"
+                className="p-4 rounded-xl bg-slate-950/70 border border-white/[0.06] flex flex-wrap items-center justify-between gap-4"
               >
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <div className="flex items-center gap-2 text-xs">
                     <span
-                      className={`px-2 py-0.5 rounded font-semibold ${
+                      className={`px-2.5 py-0.5 rounded-full font-semibold text-[10px] ${
                         alert.severity === 'CRITICAL'
-                          ? 'bg-rose-500/20 text-rose-300'
+                          ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
                           : alert.severity === 'HIGH'
-                            ? 'bg-amber-500/20 text-amber-300'
-                            : 'bg-sky-500/20 text-sky-300'
+                            ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                            : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
                       }`}
                     >
                       {alert.severity}
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                    <span className="px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300 text-[10px]">
                       {alert.status}
                     </span>
-                    <span className="text-slate-500">
+                    <span className="text-slate-500 tabular-nums">
                       {new Date(alert.createdAt).toLocaleString()}
                     </span>
                   </div>
@@ -231,14 +234,14 @@ export default function AlertsPage() {
                         onClick={() =>
                           handleAlertAction(alert.id, 'acknowledge')
                         }
-                        className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-xs text-white"
+                        className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/30 text-xs font-medium text-amber-200 transition"
                       >
                         Acknowledge
                       </button>
                     )}
                     <button
                       onClick={() => handleAlertAction(alert.id, 'resolve')}
-                      className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs text-white"
+                      className="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-xs font-medium text-emerald-200 transition"
                     >
                       Resolve
                     </button>

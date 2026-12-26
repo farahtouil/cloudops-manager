@@ -83,7 +83,7 @@ Mini cloud infrastructure administration console built with **Next.js (App Route
 4. **Clone the repository and configure `.env`**:
    ```bash
    git clone <your-github-repo-url>
-   cd ProjetNestNext
+   cd cloudops-manager
    cp .env.example .env
    ```
    Edit `.env` and replace `localhost` with your EC2 Public IP and set a strong `JWT_SECRET`:

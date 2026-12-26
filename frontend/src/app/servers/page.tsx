@@ -21,7 +21,6 @@ export default function ServersPage() {
   const [statusFilter, setStatusFilter] = useState('');
   const [error, setError] = useState('');
 
-  // Server form
   const [srvName, setSrvName] = useState('');
   const [provider, setProvider] = useState('AWS');
   const [region, setRegion] = useState('eu-west-1');
@@ -31,7 +30,6 @@ export default function ServersPage() {
   const [ip, setIp] = useState('');
   const [srvProjectId, setSrvProjectId] = useState('');
 
-  // Application form
   const [appName, setAppName] = useState('');
   const [appVersion, setAppVersion] = useState('1.0.0');
   const [appServerId, setAppServerId] = useState('');
@@ -142,10 +140,13 @@ export default function ServersPage() {
   };
 
   return (
-    <AppShell title="Servers (VPS/VM) & Applications">
+    <AppShell
+      title="Servers (VPS/VM) & Applications"
+      subtitle="Manage compute inventory across cloud providers and deployed services"
+    >
       <div className="space-y-6">
         {error && (
-          <div className="p-3 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-sm">
+          <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm">
             {error}
           </div>
         )}
@@ -154,7 +155,7 @@ export default function ServersPage() {
           <select
             value={providerFilter}
             onChange={(e) => setProviderFilter(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sm text-white"
+            className="px-3.5 py-2 rounded-xl bg-slate-900/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
           >
             <option value="">All Providers</option>
             <option value="AWS">AWS</option>
@@ -165,7 +166,7 @@ export default function ServersPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sm text-white"
+            className="px-3.5 py-2 rounded-xl bg-slate-900/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
           >
             <option value="">All Statuses</option>
             <option value="ONLINE">ONLINE</option>
@@ -178,30 +179,30 @@ export default function ServersPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <form
               onSubmit={handleCreateServer}
-              className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3"
+              className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 space-y-3"
             >
               <h3 className="text-sm font-semibold text-white">
                 Register Server (VPS / VM)
               </h3>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <input
                   required
                   value={srvName}
                   onChange={(e) => setSrvName(e.target.value)}
                   placeholder="Hostname (e.g. aws-api-02)"
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
                 />
                 <input
                   required
                   value={ip}
                   onChange={(e) => setIp(e.target.value)}
                   placeholder="IP (e.g. 54.210.12.4)"
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
                 />
                 <select
                   value={provider}
                   onChange={(e) => setProvider(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
                 >
                   <option value="AWS">AWS</option>
                   <option value="OVH">OVH</option>
@@ -213,7 +214,7 @@ export default function ServersPage() {
                   value={region}
                   onChange={(e) => setRegion(e.target.value)}
                   placeholder="Region (eu-west-1)"
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
                 />
                 <input
                   type="number"
@@ -221,7 +222,7 @@ export default function ServersPage() {
                   value={cpu}
                   onChange={(e) => setCpu(Number(e.target.value))}
                   placeholder="vCPU"
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
                 />
                 <input
                   type="number"
@@ -229,7 +230,7 @@ export default function ServersPage() {
                   value={ram}
                   onChange={(e) => setRam(Number(e.target.value))}
                   placeholder="RAM (GB)"
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
                 />
                 <input
                   type="number"
@@ -237,13 +238,13 @@ export default function ServersPage() {
                   value={storage}
                   onChange={(e) => setStorage(Number(e.target.value))}
                   placeholder="Storage (GB)"
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
                 />
                 <select
                   required
                   value={srvProjectId}
                   onChange={(e) => setSrvProjectId(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
                 >
                   <option value="">Select Project</option>
                   {projects.map((p) => (
@@ -253,38 +254,38 @@ export default function ServersPage() {
                   ))}
                 </select>
               </div>
-              <button className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white">
+              <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-xs font-medium text-white shadow">
                 Add Server
               </button>
             </form>
 
             <form
               onSubmit={handleCreateApp}
-              className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3"
+              className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 space-y-3"
             >
               <h3 className="text-sm font-semibold text-white">
                 Deploy Application Record
               </h3>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <input
                   required
                   value={appName}
                   onChange={(e) => setAppName(e.target.value)}
                   placeholder="App name (e.g. billing-api)"
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
                 />
                 <input
                   required
                   value={appVersion}
                   onChange={(e) => setAppVersion(e.target.value)}
                   placeholder="Version (1.0.0)"
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
                 />
                 <select
                   required
                   value={appServerId}
                   onChange={(e) => setAppServerId(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
                 >
                   <option value="">Select Server</option>
                   {servers.map((s) => (
@@ -297,7 +298,7 @@ export default function ServersPage() {
                   required
                   value={appEnvId}
                   onChange={(e) => setAppEnvId(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-sm text-white"
+                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
                 >
                   <option value="">Select Environment</option>
                   {environments.map((env) => (
@@ -307,35 +308,35 @@ export default function ServersPage() {
                   ))}
                 </select>
               </div>
-              <button className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white">
+              <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-xs font-medium text-white shadow">
                 Register Application
               </button>
             </form>
           </div>
         )}
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 overflow-x-auto">
+        <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 overflow-x-auto">
           <h3 className="text-sm font-semibold text-white mb-4">Servers</h3>
           <table className="w-full text-sm text-left">
-            <thead className="text-xs text-slate-400 border-b border-slate-800">
+            <thead className="text-xs text-slate-400 border-b border-white/[0.07]">
               <tr>
-                <th className="pb-2">Name</th>
-                <th className="pb-2">Provider / Region</th>
-                <th className="pb-2">Specs</th>
-                <th className="pb-2">IP</th>
-                <th className="pb-2">Project</th>
-                <th className="pb-2">Status</th>
-                {isDevOpsOrAdmin && <th className="pb-2">Actions</th>}
+                <th className="pb-3">Name</th>
+                <th className="pb-3">Provider / Region</th>
+                <th className="pb-3">Specs</th>
+                <th className="pb-3">IP</th>
+                <th className="pb-3">Project</th>
+                <th className="pb-3">Status</th>
+                {isDevOpsOrAdmin && <th className="pb-3">Actions</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-white/[0.05]">
               {servers.map((srv) => (
-                <tr key={srv.id}>
+                <tr key={srv.id} className="hover:bg-white/[0.02]">
                   <td className="py-3 font-medium text-white">{srv.name}</td>
                   <td className="py-3 text-slate-300">
                     {srv.provider} · {srv.region}
                   </td>
-                  <td className="py-3 text-slate-300">
+                  <td className="py-3 text-slate-300 tabular-nums">
                     {srv.cpu} vCPU / {srv.ram} GB / {srv.storage} GB
                   </td>
                   <td className="py-3 font-mono text-xs text-slate-400">
@@ -349,7 +350,7 @@ export default function ServersPage() {
                         onChange={(e) =>
                           updateServerStatus(srv.id, e.target.value)
                         }
-                        className="px-2 py-1 rounded bg-slate-950 border border-slate-700 text-xs text-white"
+                        className="px-2.5 py-1 rounded-lg bg-slate-950 border border-white/[0.1] text-xs text-white"
                       >
                         <option value="ONLINE">ONLINE</option>
                         <option value="OFFLINE">OFFLINE</option>
@@ -377,26 +378,26 @@ export default function ServersPage() {
           </table>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 overflow-x-auto">
+        <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 overflow-x-auto">
           <h3 className="text-sm font-semibold text-white mb-4">
             Applications
           </h3>
           <table className="w-full text-sm text-left">
-            <thead className="text-xs text-slate-400 border-b border-slate-800">
+            <thead className="text-xs text-slate-400 border-b border-white/[0.07]">
               <tr>
-                <th className="pb-2">App</th>
-                <th className="pb-2">Version</th>
-                <th className="pb-2">Server</th>
-                <th className="pb-2">Environment</th>
-                <th className="pb-2">Status</th>
-                {isDevOpsOrAdmin && <th className="pb-2">Actions</th>}
+                <th className="pb-3">App</th>
+                <th className="pb-3">Version</th>
+                <th className="pb-3">Server</th>
+                <th className="pb-3">Environment</th>
+                <th className="pb-3">Status</th>
+                {isDevOpsOrAdmin && <th className="pb-3">Actions</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
+            <tbody className="divide-y divide-white/[0.05]">
               {apps.map((app) => (
-                <tr key={app.id}>
+                <tr key={app.id} className="hover:bg-white/[0.02]">
                   <td className="py-3 font-medium text-white">{app.name}</td>
-                  <td className="py-3 font-mono text-xs text-slate-300">
+                  <td className="py-3 font-mono text-xs text-cyan-300">
                     v{app.version}
                   </td>
                   <td className="py-3 text-slate-300">{app.server?.name}</td>
@@ -410,7 +411,7 @@ export default function ServersPage() {
                         onChange={(e) =>
                           updateAppStatus(app.id, e.target.value)
                         }
-                        className="px-2 py-1 rounded bg-slate-950 border border-slate-700 text-xs text-white"
+                        className="px-2.5 py-1 rounded-lg bg-slate-950 border border-white/[0.1] text-xs text-white"
                       >
                         <option value="RUNNING">RUNNING</option>
                         <option value="STOPPED">STOPPED</option>
