@@ -120,7 +120,7 @@ export default function ProjectsPage() {
     >
       <div className="space-y-6">
         {error && (
-          <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm">
+          <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
             {error}
           </div>
         )}
@@ -131,12 +131,12 @@ export default function ProjectsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search projects..."
-            className="px-3.5 py-2 rounded-xl bg-slate-900/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+            className="px-3.5 py-2 rounded-xl bg-white border border-gray-300 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
           />
           <select
             value={teamFilter}
             onChange={(e) => setTeamFilter(e.target.value)}
-            className="px-3.5 py-2 rounded-xl bg-slate-900/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
+            className="px-3.5 py-2 rounded-xl bg-white border border-gray-300 text-sm text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
           >
             <option value="">All Teams</option>
             {teams.map((t) => (
@@ -151,43 +151,43 @@ export default function ProjectsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <form
               onSubmit={handleCreateTeam}
-              className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 space-y-3"
+              className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 space-y-3 shadow-md"
             >
-              <h3 className="text-sm font-semibold text-white">New Team</h3>
+              <h3 className="text-sm font-semibold text-gray-900">New Team</h3>
               <input
                 required
                 value={teamName}
                 onChange={(e) => setTeamName(e.target.value)}
                 placeholder="Team name (e.g. Cloud SRE)"
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               />
-              <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-xs font-medium text-white shadow">
+              <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-xs font-medium text-white shadow-lg shadow-blue-500/30">
                 Add Team
               </button>
             </form>
 
             <form
               onSubmit={handleCreateProject}
-              className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 space-y-3"
+              className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 space-y-3 shadow-md"
             >
-              <h3 className="text-sm font-semibold text-white">New Project</h3>
+              <h3 className="text-sm font-semibold text-gray-900">New Project</h3>
               <input
                 required
                 value={projName}
                 onChange={(e) => setProjName(e.target.value)}
                 placeholder="Project name"
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               />
               <input
                 value={projDesc}
                 onChange={(e) => setProjDesc(e.target.value)}
                 placeholder="Short description"
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               />
               <select
                 value={projTeamId}
                 onChange={(e) => setProjTeamId(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
+                className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               >
                 <option value="">No team assigned</option>
                 {teams.map((t) => (
@@ -196,16 +196,16 @@ export default function ProjectsPage() {
                   </option>
                 ))}
               </select>
-              <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-xs font-medium text-white shadow">
+              <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-xs font-medium text-white shadow-lg shadow-blue-500/30">
                 Create Project
               </button>
             </form>
 
             <form
               onSubmit={handleCreateEnvironment}
-              className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 space-y-3"
+              className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 space-y-3 shadow-md"
             >
-              <h3 className="text-sm font-semibold text-white">
+              <h3 className="text-sm font-semibold text-gray-900">
                 New Environment
               </h3>
               <input
@@ -213,13 +213,13 @@ export default function ProjectsPage() {
                 value={envName}
                 onChange={(e) => setEnvName(e.target.value)}
                 placeholder="Env name (e.g. Prod EU)"
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               />
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={envType}
                   onChange={(e) => setEnvType(e.target.value)}
-                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
+                  className="px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 >
                   <option value="dev">dev</option>
                   <option value="staging">staging</option>
@@ -229,7 +229,7 @@ export default function ProjectsPage() {
                   required
                   value={envProjectId}
                   onChange={(e) => setEnvProjectId(e.target.value)}
-                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
+                  className="px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 >
                   <option value="">Select project</option>
                   {projects.map((p) => (
@@ -239,48 +239,48 @@ export default function ProjectsPage() {
                   ))}
                 </select>
               </div>
-              <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-xs font-medium text-white shadow">
+              <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-xs font-medium text-white shadow-lg shadow-blue-500/30">
                 Add Environment
               </button>
             </form>
           </div>
         )}
 
-        <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5">
-          <h3 className="text-sm font-semibold text-white mb-4">Projects</h3>
+        <div className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 shadow-md">
+          <h3 className="text-sm font-semibold text-gray-900 mb-4">Projects</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {projects.map((project) => (
               <div
                 key={project.id}
-                className="p-4 rounded-xl bg-slate-950/70 border border-white/[0.06] space-y-2.5"
+                className="p-4 rounded-xl bg-gray-50 border border-gray-200 space-y-2.5 hover:shadow-md transition-shadow"
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <h4 className="font-semibold text-white">{project.name}</h4>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <h4 className="font-semibold text-gray-900">{project.name}</h4>
+                    <p className="text-xs text-gray-600 mt-0.5">
                       {project.description || 'No description'}
                     </p>
                   </div>
                   {isAdmin && (
                     <button
                       onClick={() => handleDelete(`/projects/${project.id}`)}
-                      className="text-xs text-rose-400 hover:text-rose-300"
+                      className="text-xs text-red-600 hover:text-red-700 font-medium"
                     >
                       Delete
                     </button>
                   )}
                 </div>
                 <div className="flex flex-wrap gap-2 text-xs pt-1">
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300">
+                  <span className="px-2.5 py-0.5 rounded-full bg-gray-200 text-gray-700">
                     Team: {project.team?.name ?? 'None'}
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300">
+                  <span className="px-2.5 py-0.5 rounded-full bg-gray-200 text-gray-700">
                     Servers: {project.servers?.length ?? 0}
                   </span>
                   {project.environments?.map((env) => (
                     <span
                       key={env.id}
-                      className="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/25 text-cyan-300"
+                      className="px-2.5 py-0.5 rounded-full bg-blue-100 border border-blue-300 text-blue-700"
                     >
                       {env.name} ({env.type})
                     </span>
@@ -292,24 +292,24 @@ export default function ProjectsPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5">
-            <h3 className="text-sm font-semibold text-white mb-3">Teams</h3>
+          <div className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 shadow-md">
+            <h3 className="text-sm font-semibold text-gray-900 mb-3">Teams</h3>
             <div className="space-y-2">
               {teams.map((t) => (
                 <div
                   key={t.id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-white/[0.06] text-sm"
+                  className="flex items-center justify-between p-3 rounded-xl bg-gray-50 border border-gray-200 text-sm hover:shadow-sm transition-shadow"
                 >
                   <div>
-                    <span className="font-medium text-white">{t.name}</span>
-                    <span className="ml-2 text-xs text-slate-400">
+                    <span className="font-medium text-gray-900">{t.name}</span>
+                    <span className="ml-2 text-xs text-gray-600">
                       ({t.members?.length ?? 0} members)
                     </span>
                   </div>
                   {isAdmin && (
                     <button
                       onClick={() => handleDelete(`/teams/${t.id}`)}
-                      className="text-xs text-rose-400 hover:text-rose-300"
+                      className="text-xs text-red-600 hover:text-red-700 font-medium"
                     >
                       Delete
                     </button>
@@ -319,29 +319,29 @@ export default function ProjectsPage() {
             </div>
           </div>
 
-          <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5">
-            <h3 className="text-sm font-semibold text-white mb-3">
+          <div className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 shadow-md">
+            <h3 className="text-sm font-semibold text-gray-900 mb-3">
               Environments
             </h3>
             <div className="space-y-2">
               {environments.map((env) => (
                 <div
                   key={env.id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-white/[0.06] text-sm"
+                  className="flex items-center justify-between p-3 rounded-xl bg-gray-50 border border-gray-200 text-sm hover:shadow-sm transition-shadow"
                 >
                   <div>
-                    <span className="font-medium text-white">{env.name}</span>
-                    <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-300">
+                    <span className="font-medium text-gray-900">{env.name}</span>
+                    <span className="ml-2 text-xs px-2 py-0.5 rounded-full bg-gray-200 text-gray-700">
                       {env.type}
                     </span>
-                    <span className="ml-2 text-xs text-slate-400">
+                    <span className="ml-2 text-xs text-gray-600">
                       · {env.project?.name}
                     </span>
                   </div>
                   {isAdmin && (
                     <button
                       onClick={() => handleDelete(`/environments/${env.id}`)}
-                      className="text-xs text-rose-400 hover:text-rose-300"
+                      className="text-xs text-red-600 hover:text-red-700 font-medium"
                     >
                       Delete
                     </button>

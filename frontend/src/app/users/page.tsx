@@ -113,7 +113,7 @@ export default function UsersPage() {
     >
       <div className="space-y-6">
         {error && (
-          <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm">
+          <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
             {error}
           </div>
         )}
@@ -125,22 +125,22 @@ export default function UsersPage() {
 
         <form
           onSubmit={handleUpdateProfile}
-          className="max-w-lg bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 space-y-4"
+          className="max-w-lg bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 space-y-4"
         >
-          <h3 className="text-sm font-semibold text-white">My Profile</h3>
+          <h3 className="text-sm font-semibold text-gray-900">My Profile</h3>
           <div>
-            <label className="block text-xs text-slate-400 mb-1.5">
+            <label className="block text-xs text-gray-600 mb-1.5">
               Full Name
             </label>
             <input
               required
               value={myFullName}
               onChange={(e) => setMyFullName(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
+              className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
             />
           </div>
           <div>
-            <label className="block text-xs text-slate-400 mb-1.5">
+            <label className="block text-xs text-gray-600 mb-1.5">
               New Password (leave empty to keep current)
             </label>
             <input
@@ -148,10 +148,10 @@ export default function UsersPage() {
               value={myPassword}
               onChange={(e) => setMyPassword(e.target.value)}
               placeholder="******"
-              className="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+              className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
             />
           </div>
-          <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-xs font-medium text-white shadow">
+          <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-indigo-500 hover:to-cyan-500 text-xs font-medium text-white shadow">
             Save Profile
           </button>
         </form>
@@ -160,9 +160,9 @@ export default function UsersPage() {
           <>
             <form
               onSubmit={handleCreateUser}
-              className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 space-y-3"
+              className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 space-y-3"
             >
-              <h3 className="text-sm font-semibold text-white">
+              <h3 className="text-sm font-semibold text-gray-900">
                 Create User (Admin)
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5">
@@ -171,7 +171,7 @@ export default function UsersPage() {
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   placeholder="Full name"
-                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                  className="px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 />
                 <input
                   type="email"
@@ -179,7 +179,7 @@ export default function UsersPage() {
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="Email"
-                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                  className="px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 />
                 <input
                   type="password"
@@ -187,12 +187,12 @@ export default function UsersPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Password"
-                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                  className="px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 />
                 <select
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value as Role)}
-                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
+                  className="px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 >
                   <option value="ADMIN">ADMIN</option>
                   <option value="DEVOPS">DEVOPS</option>
@@ -201,7 +201,7 @@ export default function UsersPage() {
                 <select
                   value={newTeamId}
                   onChange={(e) => setNewTeamId(e.target.value)}
-                  className="px-3 py-2 rounded-xl bg-slate-950/80 border border-white/[0.08] text-sm text-white focus:outline-none focus:border-cyan-400"
+                  className="px-3 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 >
                   <option value="">No Team</option>
                   {teams.map((t) => (
@@ -211,17 +211,17 @@ export default function UsersPage() {
                   ))}
                 </select>
               </div>
-              <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-xs font-medium text-white shadow">
+              <button className="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-indigo-500 hover:to-cyan-500 text-xs font-medium text-white shadow">
                 Create User
               </button>
             </form>
 
-            <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 overflow-x-auto">
-              <h3 className="text-sm font-semibold text-white mb-4">
+            <div className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 overflow-x-auto">
+              <h3 className="text-sm font-semibold text-gray-900 mb-4">
                 All Users &amp; Roles
               </h3>
               <table className="w-full text-sm text-left">
-                <thead className="text-xs text-slate-400 border-b border-white/[0.07]">
+                <thead className="text-xs text-gray-600 border-b border-gray-200">
                   <tr>
                     <th className="pb-3">Name</th>
                     <th className="pb-3">Email</th>
@@ -230,20 +230,20 @@ export default function UsersPage() {
                     <th className="pb-3">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.05]">
+                <tbody className="divide-y divide-gray-200">
                   {users.map((u) => (
-                    <tr key={u.id} className="hover:bg-white/[0.02]">
-                      <td className="py-3 font-medium text-white">
+                    <tr key={u.id} className="hover:bg-gray-50">
+                      <td className="py-3 font-medium text-gray-900">
                         {u.fullName}
                       </td>
-                      <td className="py-3 text-slate-300">{u.email}</td>
+                      <td className="py-3 text-gray-700">{u.email}</td>
                       <td className="py-3">
                         <select
                           value={u.role}
                           onChange={(e) =>
                             handleRoleChange(u.id, e.target.value as Role)
                           }
-                          className="px-2.5 py-1 rounded-lg bg-slate-950 border border-white/[0.1] text-xs text-white"
+                          className="px-2.5 py-1 rounded-lg bg-white border border-gray-300 text-xs text-gray-900"
                         >
                           <option value="ADMIN">ADMIN</option>
                           <option value="DEVOPS">DEVOPS</option>
@@ -256,7 +256,7 @@ export default function UsersPage() {
                           onChange={(e) =>
                             handleTeamChange(u.id, e.target.value)
                           }
-                          className="px-2.5 py-1 rounded-lg bg-slate-950 border border-white/[0.1] text-xs text-white"
+                          className="px-2.5 py-1 rounded-lg bg-white border border-gray-300 text-xs text-gray-900"
                         >
                           <option value="">None</option>
                           {teams.map((t) => (
@@ -270,7 +270,7 @@ export default function UsersPage() {
                         {u.id !== user?.id && (
                           <button
                             onClick={() => handleDeleteUser(u.id)}
-                            className="text-xs text-rose-400 hover:text-rose-300"
+                            className="text-xs text-red-600 hover:text-red-700 font-medium"
                           >
                             Delete
                           </button>

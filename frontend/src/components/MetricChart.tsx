@@ -15,7 +15,7 @@ export default function MetricChart({
 
   if (!metrics.length) {
     return (
-      <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-6 text-sm text-slate-400">
+      <div className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-6 text-sm text-gray-600">
         No metrics recorded yet for this selection.
       </div>
     );
@@ -57,16 +57,16 @@ export default function MetricChart({
       : '';
 
   return (
-    <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 shadow-xl shadow-black/20">
+    <div className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 shadow-lg">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-white">{title}</h3>
+        <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
         <div className="flex items-center gap-4 text-xs">
-          <span className="flex items-center gap-1.5 text-cyan-300">
-            <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400/60" />
+          <span className="flex items-center gap-1.5 text-blue-700">
+            <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-sm shadow-blue-500/60" />
             CPU %
           </span>
-          <span className="flex items-center gap-1.5 text-violet-300">
-            <span className="w-2.5 h-2.5 rounded-full bg-violet-400 shadow-sm shadow-violet-400/60" />
+          <span className="flex items-center gap-1.5 text-purple-700">
+            <span className="w-2.5 h-2.5 rounded-full bg-purple-500 shadow-sm shadow-purple-500/60" />
             RAM %
           </span>
         </div>
@@ -78,12 +78,12 @@ export default function MetricChart({
       >
         <defs>
           <linearGradient id="cpuGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="ramGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="#a78bfa" stopOpacity="0" />
+            <stop offset="0%" stopColor="#a855f7" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#a855f7" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -96,14 +96,14 @@ export default function MetricChart({
                 y1={y}
                 x2={width - pad}
                 y2={y}
-                stroke="rgba(255,255,255,0.07)"
+                stroke="rgba(0,0,0,0.1)"
                 strokeDasharray="4 4"
               />
               <text
                 x={pad - 8}
                 y={y + 4}
                 textAnchor="end"
-                className="fill-slate-500 text-[10px] tabular-nums"
+                className="fill-gray-500 text-[10px] tabular-nums"
               >
                 {tick}%
               </text>
@@ -117,7 +117,7 @@ export default function MetricChart({
         <path
           d={cpuPath}
           fill="none"
-          stroke="#22d3ee"
+          stroke="#3b82f6"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -125,7 +125,7 @@ export default function MetricChart({
         <path
           d={ramPath}
           fill="none"
-          stroke="#a78bfa"
+          stroke="#a855f7"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -137,7 +137,7 @@ export default function MetricChart({
             cx={p.x}
             cy={p.y}
             r="3"
-            fill="#67e8f9"
+            fill="#60a5fa"
           />
         ))}
         {ramCoords.map((p, i) => (
@@ -146,12 +146,12 @@ export default function MetricChart({
             cx={p.x}
             cy={p.y}
             r="3"
-            fill="#c4b5fd"
+            fill="#c084fc"
           />
         ))}
       </svg>
 
-      <div className="flex justify-between text-[11px] text-slate-500 mt-1 px-7 tabular-nums">
+      <div className="flex justify-between text-[11px] text-gray-500 mt-1 px-7 tabular-nums">
         <span>{new Date(points[0].timestamp).toLocaleTimeString()}</span>
         <span>
           {new Date(points[points.length - 1].timestamp).toLocaleTimeString()}

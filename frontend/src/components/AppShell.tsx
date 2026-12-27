@@ -35,9 +35,9 @@ export default function AppShell({
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#070b14] text-slate-400">
-        <div className="flex items-center gap-3 text-sm">
-          <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping" />
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+        <div className="flex items-center gap-3 text-sm text-gray-600">
+          <span className="w-2.5 h-2.5 rounded-full bg-blue-500 animate-ping" />
           Loading CloudOps Manager...
         </div>
       </div>
@@ -46,19 +46,19 @@ export default function AppShell({
 
   const roleBadge =
     user.role === 'ADMIN'
-      ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+      ? 'bg-rose-100 text-rose-700 border-rose-300'
       : user.role === 'DEVOPS'
-        ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-        : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+        ? 'bg-amber-100 text-amber-700 border-amber-300'
+        : 'bg-blue-100 text-blue-700 border-blue-300';
 
   return (
-    <div className="min-h-screen flex bg-[#070b14] text-slate-100 relative">
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-indigo-950/25 via-cyan-950/10 to-transparent" />
+    <div className="min-h-screen flex bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 relative">
+      <div className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-white/60 via-blue-50/40 to-transparent" />
 
-      <aside className="relative z-10 w-64 border-r border-white/[0.07] bg-slate-950/80 backdrop-blur-xl flex flex-col justify-between p-4 shrink-0">
+      <aside className="relative z-10 w-64 border-r border-gray-200 bg-white/80 backdrop-blur-xl flex flex-col justify-between p-4 shrink-0 shadow-sm">
         <div>
-          <div className="flex items-center gap-3 px-2.5 py-3 mb-6 border-b border-white/[0.07]">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <div className="flex items-center gap-3 px-2.5 py-3 mb-6 border-b border-gray-200">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -74,10 +74,10 @@ export default function AppShell({
               </svg>
             </div>
             <div>
-              <h1 className="text-sm font-bold tracking-tight text-white">
+              <h1 className="text-sm font-bold tracking-tight text-gray-900">
                 CloudOps Manager
               </h1>
-              <p className="text-[11px] text-slate-400">Control Plane</p>
+              <p className="text-[11px] text-gray-500">Control Plane</p>
             </div>
           </div>
 
@@ -90,16 +90,16 @@ export default function AppShell({
                   href={item.href}
                   className={`group flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                     active
-                      ? 'bg-gradient-to-r from-indigo-600/90 to-cyan-600/80 text-white shadow-md shadow-indigo-500/20'
-                      : 'text-slate-400 hover:bg-white/[0.04] hover:text-slate-100'
+                      ? 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-lg shadow-blue-500/30'
+                      : 'text-gray-600 hover:bg-blue-50 hover:text-gray-900'
                   }`}
                 >
                   <span>{item.label}</span>
                   <span
                     className={`text-[10px] px-1.5 py-0.5 rounded-md ${
                       active
-                        ? 'bg-white/20 text-white'
-                        : 'text-slate-500 group-hover:text-slate-300'
+                        ? 'bg-white/30 text-white'
+                        : 'text-gray-400 group-hover:text-gray-600'
                     }`}
                   >
                     {item.tag}
@@ -110,10 +110,10 @@ export default function AppShell({
           </nav>
         </div>
 
-        <div className="border-t border-white/[0.07] pt-4 space-y-3">
-          <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+        <div className="border-t border-gray-200 pt-4 space-y-3">
+          <div className="p-3 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200">
             <div className="flex items-center justify-between gap-2">
-              <div className="text-sm font-medium text-white truncate">
+              <div className="text-sm font-medium text-gray-900 truncate">
                 {user.fullName}
               </div>
               <span
@@ -122,7 +122,7 @@ export default function AppShell({
                 {user.role}
               </span>
             </div>
-            <div className="text-xs text-slate-400 truncate mt-0.5">
+            <div className="text-xs text-gray-600 truncate mt-0.5">
               {user.email}
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function AppShell({
               logout();
               router.push('/login');
             }}
-            className="w-full px-3 py-2 text-xs font-medium rounded-xl bg-white/[0.04] hover:bg-rose-500/15 hover:text-rose-300 border border-white/[0.07] hover:border-rose-500/30 text-slate-300 transition"
+            className="w-full px-3 py-2 text-xs font-medium rounded-xl bg-white hover:bg-red-50 hover:text-red-600 border border-gray-200 hover:border-red-300 text-gray-700 transition shadow-sm"
           >
             Sign out
           </button>
@@ -140,21 +140,21 @@ export default function AppShell({
       </aside>
 
       <main className="relative z-10 flex-1 min-w-0 p-7 overflow-y-auto">
-        <header className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.07] pb-5">
+        <header className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 pb-5">
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight text-white">
+            <h2 className="text-2xl font-semibold tracking-tight text-gray-900">
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs text-slate-400 mt-1">{subtitle}</p>
+              <p className="text-xs text-gray-600 mt-1">{subtitle}</p>
             )}
           </div>
           <div className="flex items-center gap-2.5 text-xs">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               Telemetry Active
             </span>
-            <span className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.07] text-slate-300">
+            <span className="px-3 py-1.5 rounded-full bg-white border border-gray-200 text-gray-700 shadow-sm">
               Team: {user.team?.name ?? 'Unassigned'}
             </span>
           </div>

@@ -61,13 +61,13 @@ export default function DashboardPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <label className="text-xs font-medium text-slate-400">
+            <label className="text-xs font-medium text-gray-700">
               Scope by Project
             </label>
             <select
               value={selectedProjectId}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              className="px-3.5 py-2 rounded-xl bg-slate-900/80 border border-white/[0.08] text-xs text-white focus:outline-none focus:border-cyan-400"
+              className="px-3.5 py-2 rounded-xl bg-white border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
             >
               <option value="">All Projects</option>
               {projects.map((p) => (
@@ -77,13 +77,13 @@ export default function DashboardPage() {
               ))}
             </select>
           </div>
-          <span className="text-[11px] text-slate-500">
+          <span className="text-[11px] text-gray-500">
             Auto-syncing every 15s
           </span>
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm">
+          <div className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
             {error}
           </div>
         )}
@@ -94,43 +94,43 @@ export default function DashboardPage() {
               <StatCard
                 label="Projects"
                 value={summary.counters.totalProjects}
-                accent="text-white"
+                accent="text-gray-900"
               />
               <StatCard
                 label="Servers Online"
                 value={`${summary.counters.onlineServers}/${summary.counters.totalServers}`}
-                accent="text-emerald-400"
+                accent="text-emerald-600"
               />
               <StatCard
                 label="Apps Running"
                 value={`${summary.counters.runningApplications}/${summary.counters.totalApplications}`}
-                accent="text-cyan-400"
+                accent="text-blue-600"
               />
               <StatCard
                 label="Open Alerts"
                 value={summary.counters.openAlerts}
                 accent={
                   summary.counters.openAlerts > 0
-                    ? 'text-rose-400'
-                    : 'text-emerald-400'
+                    ? 'text-rose-600'
+                    : 'text-emerald-600'
                 }
               />
               <StatCard
                 label="Avg CPU"
                 value={`${summary.counters.avgCpu}%`}
-                accent="text-cyan-300"
+                accent="text-blue-600"
               />
               <StatCard
                 label="Avg RAM"
                 value={`${summary.counters.avgRam}%`}
-                accent="text-violet-300"
+                accent="text-purple-600"
               />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-slate-200">
+                  <h3 className="text-sm font-semibold text-gray-900">
                     Server Load Telemetry
                   </h3>
                   {summary.serverSnapshots.length > 0 && (
@@ -139,7 +139,7 @@ export default function DashboardPage() {
                       onChange={(e) =>
                         setSelectedServerId(Number(e.target.value))
                       }
-                      className="px-3 py-1.5 rounded-xl bg-slate-900/80 border border-white/[0.08] text-xs text-white focus:outline-none focus:border-cyan-400"
+                      className="px-3 py-1.5 rounded-xl bg-white border border-gray-300 text-xs text-gray-900 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                     >
                       {summary.serverSnapshots.map((s) => (
                         <option key={s.serverId} value={s.serverId}>
@@ -160,39 +160,39 @@ export default function DashboardPage() {
                 />
               </div>
 
-              <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 shadow-xl shadow-black/20">
-                <h3 className="text-sm font-semibold text-white mb-3.5">
+              <div className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 shadow-lg">
+                <h3 className="text-sm font-semibold text-gray-900 mb-3.5">
                   Recent Alerts
                 </h3>
                 {summary.recentAlerts.length === 0 ? (
-                  <p className="text-sm text-slate-400">No alerts triggered.</p>
+                  <p className="text-sm text-gray-600">No alerts triggered.</p>
                 ) : (
                   <div className="space-y-2.5">
                     {summary.recentAlerts.map((alert) => (
                       <div
                         key={alert.id}
-                        className="p-3 rounded-xl bg-slate-950/70 border border-white/[0.06] text-xs space-y-1.5"
+                        className="p-3 rounded-xl bg-gray-50 border border-gray-200 text-xs space-y-1.5"
                       >
                         <div className="flex items-center justify-between">
                           <span
                             className={`px-2 py-0.5 rounded-full font-semibold text-[10px] ${
                               alert.severity === 'CRITICAL'
-                                ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
+                                ? 'bg-rose-100 text-rose-700 border border-rose-300'
                                 : alert.severity === 'HIGH'
-                                  ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                                  : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'
+                                  ? 'bg-amber-100 text-amber-700 border border-amber-300'
+                                  : 'bg-blue-100 text-blue-700 border border-blue-300'
                             }`}
                           >
                             {alert.severity}
                           </span>
-                          <span className="px-2 py-0.5 rounded-full bg-white/[0.05] text-slate-300 text-[10px]">
+                          <span className="px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 text-[10px]">
                             {alert.status}
                           </span>
                         </div>
-                        <p className="text-slate-200 leading-relaxed">
+                        <p className="text-gray-900 leading-relaxed">
                           {alert.message}
                         </p>
-                        <p className="text-[11px] text-slate-500 tabular-nums">
+                        <p className="text-[11px] text-gray-500 tabular-nums">
                           {new Date(alert.createdAt).toLocaleString()}
                         </p>
                       </div>
@@ -202,8 +202,8 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-5 shadow-xl shadow-black/20">
-              <h3 className="text-sm font-semibold text-white mb-4">
+            <div className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-5 shadow-lg">
+              <h3 className="text-sm font-semibold text-gray-900 mb-4">
                 Servers Snapshot
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -213,47 +213,47 @@ export default function DashboardPage() {
                     onClick={() => setSelectedServerId(srv.serverId)}
                     className={`cursor-pointer p-4 rounded-xl border transition-all ${
                       selectedServerId === srv.serverId
-                        ? 'bg-indigo-950/35 border-cyan-400/60 shadow-lg shadow-cyan-500/10'
-                        : 'bg-slate-950/70 border-white/[0.06] hover:border-white/20'
+                        ? 'bg-blue-50 border-blue-400 shadow-lg shadow-blue-500/10'
+                        : 'bg-white border-gray-200 hover:border-gray-300 hover:shadow-md'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-medium text-sm text-white truncate">
+                      <span className="font-medium text-sm text-gray-900 truncate">
                         {srv.serverName}
                       </span>
                       <span
                         className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-semibold ${
                           srv.status === 'ONLINE'
-                            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/25'
+                            ? 'bg-emerald-100 text-emerald-700 border border-emerald-300'
                             : srv.status === 'MAINTENANCE'
-                              ? 'bg-amber-500/15 text-amber-300 border border-amber-500/25'
-                              : 'bg-rose-500/15 text-rose-300 border border-rose-500/25'
+                              ? 'bg-amber-100 text-amber-700 border border-amber-300'
+                              : 'bg-rose-100 text-rose-700 border border-rose-300'
                         }`}
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full ${
                             srv.status === 'ONLINE'
-                              ? 'bg-emerald-400'
+                              ? 'bg-emerald-500'
                               : srv.status === 'MAINTENANCE'
-                                ? 'bg-amber-400'
-                                : 'bg-rose-400'
+                                ? 'bg-amber-500'
+                                : 'bg-rose-500'
                           }`}
                         />
                         {srv.status}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 mb-3.5 truncate">
+                    <p className="text-xs text-gray-600 mb-3.5 truncate">
                       {srv.provider} · {srv.region} · {srv.projectName}
                     </p>
                     <UsageBar
                       label="CPU"
                       value={srv.cpuUsage}
-                      color="from-cyan-500 to-indigo-500"
+                      color="from-blue-500 to-indigo-500"
                     />
                     <UsageBar
                       label="RAM"
                       value={srv.ramUsage}
-                      color="from-violet-500 to-fuchsia-500"
+                      color="from-purple-500 to-pink-500"
                     />
                   </div>
                 ))}
@@ -269,15 +269,15 @@ export default function DashboardPage() {
 function StatCard({
   label,
   value,
-  accent = 'text-white',
+  accent = 'text-gray-900',
 }: {
   label: string;
   value: string | number;
   accent?: string;
 }) {
   return (
-    <div className="bg-slate-900/60 backdrop-blur-md border border-white/[0.08] rounded-2xl p-4 shadow-lg shadow-black/15">
-      <div className="text-xs text-slate-400">{label}</div>
+    <div className="bg-white/80 backdrop-blur-md border border-gray-200 rounded-2xl p-4 shadow-lg">
+      <div className="text-xs text-gray-600">{label}</div>
       <div className={`text-2xl font-bold mt-1.5 tabular-nums ${accent}`}>
         {value}
       </div>
@@ -296,11 +296,11 @@ function UsageBar({
 }) {
   return (
     <div className="mb-2.5 last:mb-0">
-      <div className="flex justify-between text-[11px] text-slate-400 mb-1 tabular-nums">
+      <div className="flex justify-between text-[11px] text-gray-600 mb-1 tabular-nums">
         <span>{label}</span>
-        <span className="text-slate-200 font-medium">{value}%</span>
+        <span className="text-gray-900 font-medium">{value}%</span>
       </div>
-      <div className="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden">
+      <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
         <div
           className={`h-full rounded-full bg-gradient-to-r ${color} transition-all duration-500`}
           style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
