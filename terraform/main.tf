@@ -94,19 +94,8 @@ resource "aws_key_pair" "deployer" {
   public_key = var.ssh_public_key
 }
 
-data "aws_ami" "ubuntu" {
-  most_recent = true
-  owners      = ["099720109947"] # Canonical
-
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd-noble-24.04-amd64-server-*"]
-  }
-
-  filter {
-    name   = "virtualization-type"
-    values = ["hvm"]
-  }
+data "aws_ssm_parameter" "ubuntu_ami" {
+  name = "/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
 }
 
 # 4. Elastic IP (allocated before EC2 so user_data knows the fixed public IP)
@@ -120,7 +109,7 @@ resource "aws_eip" "app" {
 
 # 5. EC2 Instance + EBS gp3 Volume in the single AZ
 resource "aws_instance" "app" {
-  ami                    = data.aws_ami.ubuntu.id
+  ami                    = data.aws_ssm_parameter.ubuntu_ami.value
   instance_type          = var.instance_type
   subnet_id              = aws_subnet.public.id
   availability_zone      = var.availability_zone

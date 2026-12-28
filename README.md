@@ -98,10 +98,3 @@ Mini cloud infrastructure administration console built with **Next.js (App Route
    docker compose up --build -d
    ```
    Access `http://<YOUR_EC2_PUBLIC_IP>`.
-
----
-
-## 6. Suggested Work Split (2 Students)
-
-- **Student 1**: `backend/src/auth`, `users`, `projects` + `frontend/src/app/login`, `projects`, `users`.
-- **Student 2**: `backend/src/servers`, `monitoring`, `alerts` + `frontend/src/app/page.tsx`, `servers`, `monitoring`, `alerts`.
