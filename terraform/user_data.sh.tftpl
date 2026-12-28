@@ -1,0 +1,44 @@
+#!/bin/bash
+set -euxo pipefail
+
+# Add 2 GB swap as a safety buffer for Docker builds on small instances
+if [ ! -f /swapfile ]; then
+  fallocate -l 2G /swapfile
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
+# Install Docker, Docker Compose v2, and Git
+apt-get update -y
+apt-get install -y docker.io docker-compose-v2 git
+systemctl enable docker
+systemctl start docker
+usermod -aG docker ubuntu
+
+# Clone repository
+APP_DIR="/opt/cloudops-manager"
+rm -rf "$APP_DIR"
+git clone --branch "${git_branch}" "${git_repo_url}" "$APP_DIR"
+cd "$APP_DIR"
+
+# Write production .env with the Elastic IP
+cat <<EOF > .env
+POSTGRES_USER=cloudops
+POSTGRES_PASSWORD=${postgres_password}
+POSTGRES_DB=cloudops_db
+POSTGRES_PORT=5432
+
+BACKEND_PORT=4000
+JWT_SECRET=${jwt_secret}
+JWT_EXPIRES_IN=1d
+MONITORING_INTERVAL_MS=15000
+
+FRONTEND_PORT=3000
+NGINX_PORT=80
+NEXT_PUBLIC_API_URL=/api
+EOF
+
+# Build and start PostgreSQL, NestJS backend, and Next.js frontend
+docker compose up --build -d

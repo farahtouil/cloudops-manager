@@ -15,8 +15,10 @@ Mini cloud infrastructure administration console built with **Next.js (App Route
   - Simple client-side `apiFetch` helper with JWT bearer token storage.
   - Zero heavy chart dependencies: custom lightweight SVG chart (`MetricChart.tsx`) for CPU & RAM telemetry.
   - Role-aware UI: hides write actions for `VIEWER`, shows infrastructure actions for `DEVOPS`, and shows full governance (users, teams, projects) for `ADMIN`.
-- **Infrastructure (`docker-compose.yml`)**
-  - 3 containers: `postgres` (with persistent `postgres_data` volume), `backend` (port `4000`), and `frontend` (port `3000`).
+- **Infrastructure (`docker-compose.yml` + `nginx/default.conf`)**
+  - 4 containers: `nginx` (sole public HTTP entry point on port `80`), `frontend` (internal `:3000`), `backend` (internal `:4000`), and `postgres` (internal `:5432` with persistent `postgres_data` volume backed by the EC2 EBS volume).
+
+![CloudOps Manager - AWS 1-AZ Architecture](./docs/aws-architecture.jpg)
 
 ---
 
@@ -36,13 +38,13 @@ Mini cloud infrastructure administration console built with **Next.js (App Route
    ```bash
    cp .env.example .env
    ```
-2. Build and start PostgreSQL, NestJS backend, and Next.js frontend:
+2. Build and start PostgreSQL, NestJS backend, Next.js frontend, and Nginx:
    ```bash
    docker compose up --build -d
    ```
-3. Open the app:
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:4000/api
+3. Open the app (via Nginx):
+   - Frontend: http://localhost
+   - Backend API: http://localhost/api
 
 ---
 
@@ -70,10 +72,10 @@ Mini cloud infrastructure administration console built with **Next.js (App Route
 ## 5. Deploying on AWS (EC2 + Docker Compose)
 
 1. **Launch an AWS EC2 instance** (Ubuntu 24.04 LTS, `t3.small` or `t2.small` recommended for building Docker images).
-2. **Configure Security Group inbound rules**:
+2. **Configure Security Group inbound rules** (managed automatically by `terraform/`):
    - Port `22` (SSH) — Your IP
-   - Port `3000` (Next.js UI) — `0.0.0.0/0`
-   - Port `4000` (NestJS API) — `0.0.0.0/0`
+   - Port `80` (HTTP via Nginx) — `0.0.0.0/0`
+   - Port `443` (HTTPS via Nginx) — `0.0.0.0/0`
 3. **Install Docker & Docker Compose on EC2**:
    ```bash
    sudo apt update && sudo apt install -y docker.io docker-compose-v2 git
@@ -86,16 +88,16 @@ Mini cloud infrastructure administration console built with **Next.js (App Route
    cd cloudops-manager
    cp .env.example .env
    ```
-   Edit `.env` and replace `localhost` with your EC2 Public IP and set a strong `JWT_SECRET`:
+   Edit `.env` and set a strong `JWT_SECRET` (Nginx already routes `/api` to NestJS automatically):
    ```env
    JWT_SECRET=your_super_secret_random_string
-   NEXT_PUBLIC_API_URL=http://<YOUR_EC2_PUBLIC_IP>:4000/api
+   NEXT_PUBLIC_API_URL=/api
    ```
 5. **Start the stack**:
    ```bash
    docker compose up --build -d
    ```
-   Access `http://<YOUR_EC2_PUBLIC_IP>:3000`.
+   Access `http://<YOUR_EC2_PUBLIC_IP>`.
 
 ---
 
